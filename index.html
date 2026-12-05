@@ -6,18 +6,28 @@
 <meta name="theme-color" content="#17243d">
 <title>Запис на заняття — Час на мову</title>
 <meta name="description" content="Швидкий запис на заняття з англійської, польської мови та підготовки до школи у «Час на мову».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy: #17243d;
-  --yellow: #f4b72e;
-  --cream: #fffaf5;
-  --mint: #f1faf7;
-  --text: #26334a;
-  --muted: #657086;
-  --line: #e8edf3;
-  --shadow: 0 14px 40px rgba(23, 36, 61, 0.08);
+  --navy: #142238;
+  --navy-light: #223554;
+  --yellow: #ebb134;
+  --pink: #f395b3;
+  --cream: #fff9f0;
+  --mint: #edf8f4;
+  --text: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --shadow: 0 20px 50px rgba(20, 34, 56, 0.10);
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+  font-family: 'Jura', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -25,292 +35,442 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 18px 14px 28px;
+  padding: 20px 14px 34px;
   color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  line-height: 1.5;
-  background: linear-gradient(135deg, var(--cream), #ffffff 50%, var(--mint));
+  line-height: 1.45;
+  background-color: #f7f9fc;
+  background-image:
+    radial-gradient(circle at 12% 12%, rgba(235, 177, 52, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(243, 149, 179, 0.14), transparent 45%),
+    linear-gradient(145deg, var(--cream) 0%, #ffffff 50%, var(--mint) 100%);
 }
+
 .container {
   width: 100%;
-  max-width: 480px;
+  max-width: 460px;
 }
-.brand {
-  text-align: center;
-  margin-bottom: 14px;
+
+.logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 6px 10px;
 }
-.brand img {
-  max-width: 240px;
-  max-height: 85px;
-  object-fit: contain;
+
+.logo-wrap svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  display: block;
 }
+
 .form-card {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 24px 20px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  overflow: hidden;
   box-shadow: var(--shadow);
 }
-.form-card h1 {
-  margin: 0 0 6px;
+
+.card-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  padding: 22px 22px 20px;
   text-align: center;
-  color: var(--navy);
-  font-size: 24px;
-  line-height: 1.2;
+  color: #ffffff;
+  position: relative;
 }
-.form-intro {
-  margin: 0 0 20px;
-  text-align: center;
-  color: var(--muted);
+
+.card-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--yellow), var(--pink), var(--yellow));
+}
+
+.card-header h1 {
+  margin: 0 0 5px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #ffffff;
+}
+
+.card-header p {
+  margin: 0;
   font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
 }
+
+.card-body {
+  padding: 22px 20px 24px;
+}
+
 .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 17px;
 }
+
 label, .group-label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
   color: var(--navy);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
+  letter-spacing: 0.2px;
 }
+
 input[type="text"], input[type="tel"], select {
   width: 100%;
   min-height: 48px;
   padding: 11px 14px;
-  border: 1.5px solid #dfe6ef;
-  border-radius: 12px;
-  background: #ffffff;
-  color: var(--text);
-  font: inherit;
-  font-size: 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #f8fafc;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
+
+input::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
 input:focus, select:focus {
-  outline: 3px solid rgba(244, 183, 46, 0.25);
+  outline: none;
+  background: #ffffff;
   border-color: var(--yellow);
+  box-shadow: 0 0 0 4px rgba(235, 177, 52, 0.22);
 }
+
 .course-pills {
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
 }
+
 .course-pill {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 14px;
+  justify-content: space-between;
+  padding: 12px 15px;
   border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: #fcfdff;
+  border-radius: 14px;
+  background: #f8fafc;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--navy);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
 }
+
+.course-pill:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
 .course-pill input {
-  accent-color: var(--navy);
-  width: 18px;
-  height: 18px;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
   margin: 0;
+  display: grid;
+  place-content: center;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
 }
+
+.course-pill input::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--navy);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.course-pill input:checked {
+  border-color: var(--navy);
+  background: var(--yellow);
+}
+
+.course-pill input:checked::before {
+  transform: scale(1);
+}
+
 .course-pill:has(input:checked) {
   border-color: var(--yellow);
-  background: #fff9e8;
+  background: #fffbeb;
+  box-shadow: 0 4px 14px rgba(235, 177, 52, 0.18);
+  transform: translateY(-1px);
 }
+
 .days-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
 }
+
 .day-item {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 10px 8px;
+  height: 44px;
   border: 1.5px solid var(--line);
-  border-radius: 10px;
-  background: #fcfdff;
-  font-weight: 600;
-  font-size: 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 15px;
   cursor: pointer;
   user-select: none;
+  transition: all 0.16s ease;
 }
+
 .day-item input {
-  accent-color: var(--navy);
-  width: 16px;
-  height: 16px;
-  margin: 0;
+  display: none;
 }
+
 .day-item:has(input:checked) {
-  border-color: var(--yellow);
-  background: #fff9e8;
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--yellow);
+  box-shadow: 0 4px 10px rgba(20, 34, 56, 0.2);
 }
+
 .submit {
   width: 100%;
-  min-height: 52px;
+  min-height: 54px;
   margin-top: 6px;
   border: 0;
-  border-radius: 14px;
-  background: var(--yellow);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--yellow) 0%, #e5a31e 100%);
   color: var(--navy);
-  font: inherit;
-  font-weight: 800;
-  font-size: 16px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.3px;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(244, 183, 46, 0.28);
-  transition: transform 0.15s ease;
+  box-shadow: 0 10px 24px rgba(235, 177, 52, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+
+.submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(235, 177, 52, 0.45);
+}
+
 .submit:active {
   transform: scale(0.98);
 }
+
 .submit:disabled {
   opacity: 0.7;
   cursor: not-allowed;
 }
+
 .success-box {
   display: none;
   text-align: center;
-  padding: 24px 10px;
+  padding: 36px 22px;
 }
-.success-box .check {
-  font-size: 48px;
-  margin-bottom: 10px;
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 700;
 }
+
 .success-box h2 {
   margin: 0 0 8px;
   color: var(--navy);
-  font-size: 22px;
+  font-size: 24px;
 }
+
 .success-box p {
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 500;
 }
+
 .btn-reset {
-  padding: 11px 20px;
+  padding: 12px 22px;
   border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: #ffffff;
+  border-radius: 14px;
+  background: #f8fafc;
   color: var(--navy);
-  font: inherit;
   font-weight: 700;
+  font-size: 15px;
   cursor: pointer;
+  transition: all 0.15s ease;
 }
+
+.btn-reset:hover {
+  border-color: var(--navy);
+  background: #ffffff;
+}
+
 .quick-links {
-  margin-top: 18px;
+  margin-top: 20px;
   text-align: center;
 }
+
 .quick-links p {
   margin: 0 0 10px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 600;
 }
+
 .contact-buttons {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
 }
+
 .contact-btn {
+  flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 9px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #ffffff;
+  gap: 7px;
+  min-height: 46px;
+  padding: 10px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
   color: var(--navy);
   text-decoration: none;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(20, 34, 56, 0.04);
+  transition: all 0.15s ease;
+}
+
+.contact-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.contact-btn:hover {
+  border-color: var(--yellow);
+  background: #fffbeb;
+  transform: translateY(-1px);
 }
 </style>
 </head>
 <body>
 
 <div class="container">
-  <div class="brand">
-    <img src="data:image/png;base64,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BOt1d92f984INP6CA1/Bj0N2fD+T3P8m31+3+n7a0L8/mLAn9Z90l62+T9B9e9rq1fGHj7/9b0j2+jgUAAAAAAICsIwDJoZ/O/0G3Av+960W6s/X+G470+vPD6o2+eK/74n/Odv9i8q9+99+6ftn90f357z+5pO9619b0N6Q432r30P71i6YvzHcvAAAAAAAAZAcBSM49+07oJ3J97pDHRgYfvQ+887+5n9Z7d2j2f/6D4f679214W++H99X4xB86N3d9KtvzF9Z+/8klvfe77e3934W7/aC941e/l7R28PHc78+1u+77R78nAwAAAAAAQGwIQLJg86tbbg9N57vsN1n+6L7hR96Dj4+HZn/Kdv8Q5G/3n5L1+34v/+oN98j9nVn992v67hfu+f16ST959Z/8zAcf5gAAAAAAAIBvCECy47U/7pF0qqTvZfkje8OP/Acft93/26z3Ly7e2d317370b+3444sKfW/w8R93d3f936vvV71x8n2e4AcAAAAAAAB5RQCSJa766wH8F6CfS37L+6Y9mV74MfiI17DDdH93t6992h/65v94+uQ87wR/X8Nff98V/f2/m+2J/X9X7b/m63AAAAAAAAAA/BG23UCpW3R+7U+79iZfEeiD8vB0SY0HHzs8+HBL/g6m58/L+o6vQ+d9+Z0d2lT349H1b2f3N2f1J69r/FXXuQ99X3rX/k8N1d37xOtb7+19uPuB2d+X/NLsfX5x823nN/8kX189AAAAAAAAkD18AyR7Nvc8tNblV0ny97/e8f5T7x/6yGDo4V25hx9/H+f+l453/mZ39/98yG82/xL/c8+n08t6H2r9w+9v6733lW+3dP9sMPR4N6B39u3p+uM/d25q//98zAgAAAAAAIDsIgDJptbH01+Q65KDXx4882NY+OHJ4uuf3X//N/v39R52798L+333uO7/1M23x442w/o+3f6fP1rW+57r869+Y+i+/e+Z6Q9yW7J1+dKX434mAAAAAAAAgP8IQLJtc+/fNkr6w2uP+BB8FHzY0Z//efB3770533PE6e/7+3Y+8uD1cQYf79374BPr/7jJ/94AAAAAAADwGQGIHx5+5+Y7XPb9rM/7Y8jQ86n1+29O9v198G2fM3d3L/3jU17/3O7+4vUtd+RyPgAAAAAAAPiHACQ7dvb+9p8lfUeuW3L6sS2/+68f5/QjC8aT3c/t/K+nVv33f+9M35XTj777u40v1q1f8m+5/EwAAAAAAADkDgGIHw7d2t19g8x/o8BPc/WRe7Y89/O9r768r+d0yK/c+3j88L8e1t+8b+z9+gNf7X396/p936T2L5m+1Z4+O1cfBwAAAAAAgNxjF0x/nL67/4X7m/e+o5oX3D58+8wZ/3z3N+MOfxX6gG0zZ9zb/U4gU2Z3J34793B3/8c3f21+f29n6w9zMxIAAAAAAAD8wDcRfPHp6v8s1s9Y+4tPr+5945/X7/uP611622uPzj/+284F/7R3/e1x/7+96f/9W/fGjqdX/e4X38rNfAAAAAAAAAgCAhCf/Pj3M0c3bHzc/d02v7r10y4767VH9l9/o/4gV9q30QAAAAAAABAtBCC+eP2nG84/4/7fvX/8294cH6303u6e6126/K3X+7771K6tG5+0/1fZ09l+W+8D7X9d9/v/uS73MwEAAAAAACCoCED80f/3pT8c69k1f/2vB7960t2Hffj82m92b+y4z48+AAAAAAAAKDwEIL54c8875r1639Z7X1sCq+99//7Q99P/18t/+4b9/v478649/9m6+fE+z+9e8+h7H3/3f0QAAAAAAACg0BCA+OfP69+7/7VHfn/gU/9H7+u56bX1f+r+/q38zAYAAAAAAIAgIgDx11+7b334jYd71/c+1Pr7m37W3vFr78MAAAAAAAAg6ghA/PTl7n/64Z3f/93n9v1+/4b9m9t/630OAAAAAAAAiDoCEJ+t/f6j/+R9BgAAAAAAAEQNAUiObL7t/GbvMwAAAAAAACBqCEByZ+vypdd7nwEAAAAAAABRQwCSQw9u7vz/vM8AAAAAAACAqCEAyaFdWzde730GAAAAAAAARA0BSI4tmr7wW+c0z+v1PgcAAAAAAACihAAkR+6u+/4x99bNu6H22lU19a6n31m1v79m54a1+05a+mX+fwAAAAAAAIBwBCBR4g9W3R9m7sY+N9s/c/9z+wZ393+9/o+bXv/p+m/Puv72o2tXz93x+Yu+27f+688+uPbbu7ZtT/v62QAAAAAAAHDIIADJRK88v6b39Z9u+K7v99S/k/z+183dfuTu97062v+9++5D3/+h7/O/2/38l9w9d6v7+3r7v+6f0X/3H9r91k/Z2fvbf3p1kPv1s64/6+9N8v6e//223697654D331q16P1f9p26I/v37d2b/fGjv25mw4AAAAAAAAFDwFILt0197qX59ff+gM39e+X+c8+s3jX166+4w0uX9g/5xufmP0VdfV+781H9n71y92b2m/L9VwAAAAAAAAQfQQgObJjy7Y392y89Qsu/xN3v851672vPj5n6S8fW7/iF+v+sOn1h/d+9aRdu25/cP39D9Z32q2X77+m77b5v1Z/69X/8dZ7/rP0n2cAAAAAAACA6CAAyaX/88e2m1z2KXf/7B2PfG/f+vuv+07fY93bu75X22oAAAAAAACAbCEAyZWfrv/2rH99ev5n5f6x731/2vH7H76p+84+3j+579L631+/7y/P/+yF3174/S8O6N3S/ofrT/n3D27cP2H7z5fN2bH1oSd9+FwAAAAAAAAQUQQgOfL8q3/85K0v//O31720892vP7b9jJ1719w48/rbF6+pX/f4+796/X/f/r8fW3z5l56W6+m+97j7/677/oX7r7h13Z/f9v019et+0vvC6q8vnn71G9z9v19b38kP598MAAAAAAAA8g/fQ8mRnT3r7+m9/f6v9nZ3X7Z7z6bb9j373D/1vn7+wM+fW7x789r2e17/2N6+x496dP97919/7X7f+3r/35+8/f7f9D/w/Duv/77/L/q/7n39n1e/36L9/v+2/+9/O/Dv19/z1m/v4d53y8wAAAAAAAAARQACSZ7/8zOJn598359337//q73v7//v1Z9b8+h0b1n76+j/94/t7+/96cM3/vP+3+9918b3/9Q699m+v/+49/9m6/wMAAAAAAACi4v8L8N4688+Z8wAAAAAASUVORK5CYII=" alt="Час на мову">
+  <div class="logo-wrap" aria-label="Час на мову — навчальний простір">
+    <svg viewBox="0 0 580 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M96 22C51.817 22 16 57.817 16 102C16 146.183 51.817 182 96 182C113.1 182 128.95 176.64 141.96 167.5L168.5 171.2C173.8 171.95 177.9 166.7 175.8 161.8L165.4 138.2C172.18 127.66 176 115.27 176 102C176 57.817 140.183 22 96 22Z" stroke="#EBB134" stroke-width="19" stroke-linejoin="round" fill="#FFFFFF"/>
+      <path d="M24 146C42 178 86 192 122 174C92 176 54 162 36 132L24 146Z" fill="#F395B3"/>
+      <path d="M68 78L95 103L131 66" stroke="#142238" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="95" cy="103" r="8" fill="#142238"/>
+      <text x="202" y="84" fill="#142238" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="64" letter-spacing="1">ЧАС</text>
+      <text x="202" y="144" fill="#142238" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="60" letter-spacing="0.5">НА МОВУ</text>
+      <text x="204" y="176" fill="#142238" font-family="'Jura', Arial, sans-serif" font-weight="700" font-size="18.5" letter-spacing="6.2">НАВЧАЛЬНИЙ ПРОСТІР</text>
+    </svg>
   </div>
 
   <div class="form-card">
     <div id="formContainer">
-      <h1>Запис на заняття</h1>
-      <p class="form-intro">Заповніть коротку форму — ми зв’яжемося з вами найближчим часом</p>
+      <div class="card-header">
+        <h1>Запис на заняття</h1>
+        <p>Заповніть коротку форму — ми зв’яжемося з вами найближчим часом</p>
+      </div>
 
-      <form id="orderForm">
-        <div class="form-group">
-          <span class="group-label">Напрям навчання</span>
-          <div class="course-pills">
-            <label class="course-pill">
-              <input type="radio" name="course" value="Англійська мова" required>
-              <span>🇬🇧 Англійська мова</span>
-            </label>
-            <label class="course-pill">
-              <input type="radio" name="course" value="Польська мова">
-              <span>🇵🇱 Польська мова</span>
-            </label>
-            <label class="course-pill">
-              <input type="radio" name="course" value="Підготовка до школи">
-              <span>🎒 Підготовка до школи</span>
-            </label>
+      <div class="card-body">
+        <form id="orderForm">
+          <div class="form-group">
+            <span class="group-label">Напрям навчання</span>
+            <div class="course-pills">
+              <label class="course-pill">
+                <span>Англійська мова</span>
+                <input type="radio" name="course" value="Англійська мова" required>
+              </label>
+              <label class="course-pill">
+                <span>Польська мова</span>
+                <input type="radio" name="course" value="Польська мова">
+              </label>
+              <label class="course-pill">
+                <span>Підготовка до школи</span>
+                <input type="radio" name="course" value="Підготовка до школи">
+              </label>
+            </div>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="fullname">Ім’я</label>
-          <input type="text" id="fullname" placeholder="Як до вас звертатися?" autocomplete="name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="phone">Номер телефону</label>
-          <input type="tel" id="phone" placeholder="+380..." autocomplete="tel" required>
-        </div>
-
-        <div class="form-group">
-          <label for="age-group">Вік учня</label>
-          <select id="age-group" required>
-            <option value="" disabled selected>Оберіть вік</option>
-            <option value="3-5 років">3–5 років</option>
-            <option value="6-8 років">6–8 років</option>
-            <option value="9-10 років">9–10 років</option>
-            <option value="11-13 років">11–13 років</option>
-            <option value="14-16 років">14–16 років</option>
-            <option value="Дорослі">Дорослий учень</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <span class="group-label">Зручні дні (можна кілька)</span>
-          <div class="days-grid">
-            <label class="day-item"><input type="checkbox" name="days" value="Пн"> Пн</label>
-            <label class="day-item"><input type="checkbox" name="days" value="Вт"> Вт</label>
-            <label class="day-item"><input type="checkbox" name="days" value="Ср"> Ср</label>
-            <label class="day-item"><input type="checkbox" name="days" value="Чт"> Чт</label>
-            <label class="day-item"><input type="checkbox" name="days" value="Пт"> Пт</label>
-            <label class="day-item"><input type="checkbox" name="days" value="Сб"> Сб</label>
+          <div class="form-group">
+            <label for="fullname">Ім’я</label>
+            <input type="text" id="fullname" placeholder="Як до вас звертатися?" autocomplete="name" required>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="time">Зручний час</label>
-          <select id="time" required>
-            <option value="" disabled selected>Оберіть проміжок часу</option>
-            <option value="09:00 - 11:00">09:00–11:00</option>
-            <option value="12:00 - 15:00">12:00–15:00</option>
-            <option value="15:00 - 18:00">15:00–18:00</option>
-          </select>
-        </div>
+          <div class="form-group">
+            <label for="phone">Номер телефону</label>
+            <input type="tel" id="phone" placeholder="+380..." autocomplete="tel" required>
+          </div>
 
-        <button type="submit" id="submitBtn" class="submit">Записатися на заняття</button>
-      </form>
+          <div class="form-group">
+            <label for="age-group">Вік учня</label>
+            <select id="age-group" required>
+              <option value="" disabled selected>Оберіть вік</option>
+              <option value="3-5 років">3–5 років</option>
+              <option value="6-8 років">6–8 років</option>
+              <option value="9-10 років">9–10 років</option>
+              <option value="11-13 років">11–13 років</option>
+              <option value="14-16 років">14–16 років</option>
+              <option value="Дорослі">Дорослий учень</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <span class="group-label">Зручні дні (можна кілька)</span>
+            <div class="days-grid">
+              <label class="day-item"><input type="checkbox" name="days" value="Пн"><span>Пн</span></label>
+              <label class="day-item"><input type="checkbox" name="days" value="Вт"><span>Вт</span></label>
+              <label class="day-item"><input type="checkbox" name="days" value="Ср"><span>Ср</span></label>
+              <label class="day-item"><input type="checkbox" name="days" value="Чт"><span>Чт</span></label>
+              <label class="day-item"><input type="checkbox" name="days" value="Пт"><span>Пт</span></label>
+              <label class="day-item"><input type="checkbox" name="days" value="Сб"><span>Сб</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="time">Зручний час</label>
+            <select id="time" required>
+              <option value="" disabled selected>Оберіть проміжок часу</option>
+              <option value="09:00 - 11:00">09:00–11:00</option>
+              <option value="12:00 - 15:00">12:00–15:00</option>
+              <option value="15:00 - 18:00">15:00–18:00</option>
+            </select>
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit">Записатися на заняття</button>
+        </form>
+      </div>
     </div>
 
     <div id="successBox" class="success-box">
-      <div class="check">✅</div>
+      <div class="success-icon">✓</div>
       <h2>Заявку прийнято!</h2>
       <p>Дякуємо! Ми вже отримали ваші дані та зв’яжемося з вами найближчим часом.</p>
       <button type="button" class="btn-reset" onclick="resetForm()">Записати ще одного учня</button>
@@ -318,11 +478,32 @@ input:focus, select:focus {
   </div>
 
   <div class="quick-links">
-    <p>Або напишіть нам напряму:</p>
+    <p>Або зв’яжіться з нами напряму:</p>
     <div class="contact-buttons">
-      <a href="https://t.me/Chas_Na_Movu_bot" target="_blank" rel="noopener noreferrer" class="contact-btn">✈️ Telegram</a>
-      <a href="viber://chat?number=%2B380966556203" class="contact-btn">💬 Viber</a>
-      <a href="tel:+380966556203" class="contact-btn">📞 Зателефонувати</a>
+      <a href="https://t.me/Chas_Na_Movu_bot" target="_blank" rel="noopener noreferrer" class="contact-btn">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="12" fill="#229ED9"/>
+          <path d="M17.3 7.4L15.1 17.7C14.9 18.4 14.5 18.6 13.9 18.3L10.6 15.8L9 17.3C8.8 17.5 8.7 17.6 8.3 17.6L8.5 14.3L14.6 8.8C14.9 8.6 14.5 8.4 14.2 8.7L6.7 13.4L3.5 12.4C2.8 12.2 2.8 11.7 3.7 11.4L16.2 6.6C16.8 6.4 17.4 6.7 17.3 7.4Z" fill="#FFFFFF"/>
+        </svg>
+        <span>Telegram</span>
+      </a>
+
+      <a href="viber://chat?number=%2B380966556203" class="contact-btn">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="7" fill="#7360F2"/>
+          <path d="M16.6 14.5C16.1 14.1 15.4 13.6 14.8 13.2C14.1 12.7 13.5 13 13.2 13.4L12.7 14C12.4 14.3 12 14.2 12 14.2C10.5 13.8 9.6 12.8 9.2 11.4C9.2 11.4 9.1 11 9.4 10.7L10 10.2C10.4 9.9 10.7 9.3 10.2 8.6C9.8 8 9.3 7.3 8.9 6.8C8.5 6.3 7.9 6.5 7.5 6.7C6.8 7.1 6.1 7.8 6.2 8.7C6.4 11.2 7.8 13.6 9.8 15.2C11.5 16.5 13.6 17.2 15.2 17.3C16.1 17.4 16.8 16.7 17.2 16C17.4 15.6 17.1 14.9 16.6 14.5Z" fill="#FFFFFF"/>
+          <path d="M13 7.2C14.9 7.4 16.3 8.8 16.5 10.7M13.1 9.2C14 9.3 14.6 9.9 14.7 10.8" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span>Viber</span>
+      </a>
+
+      <a href="tel:+380966556203" class="contact-btn">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="12" fill="#16A34A"/>
+          <path d="M16.3 14.6L14.4 13.8C13.9 13.6 13.4 13.7 13.1 14.1L12.3 15C10.9 14.3 9.7 13.1 9 11.7L9.9 10.9C10.3 10.6 10.4 10.1 10.2 9.6L9.4 7.7C9.2 7.2 8.6 6.9 8.1 7.1L6.7 7.5C6.2 7.7 5.9 8.2 6 8.7C6.6 13.3 10.7 17.4 15.3 18C15.8 18.1 16.3 17.8 16.5 17.3L16.9 15.9C17.1 15.4 16.8 14.8 16.3 14.6Z" fill="#FFFFFF"/>
+        </svg>
+        <span>Зателефонувати</span>
+      </a>
     </div>
   </div>
 </div>
